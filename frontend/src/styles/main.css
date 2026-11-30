@@ -1,0 +1,44 @@
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  font-family:
+    'Helvetica Neue',
+    Helvetica,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  background: #f5f7fa;
+}
+
+.page-card {
+  margin: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar h3 {
+  margin: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.section-card {
+  margin: 0 16px 16px;
+}

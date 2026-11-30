@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.4
+    # Container names are auto-generated per compose project
+    # (construction_contract_mgmt_oc-mysql-1), so parallel checkouts don't clash.
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_NAME:-ccm}
+      MYSQL_USER: ${DB_USER:-ccm}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # Published for host-side tooling (e.g. database clients) at 3346.
+    ports:
+      - "${MYSQL_PORT:-3346}:3306"
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-ccm}
+      DB_USER: ${DB_USER:-ccm}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      CCM_ADMIN_PASSWORD_HASH: ${CCM_ADMIN_PASSWORD_HASH:-$$2a$$10$$pFiD4/GBq4QjHNbAkqai8OKiEoTNv4bMG2QmlMX00pJCyoycEfq4i}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      # Host 8024 → container 8080 (Swagger UI: http://localhost:8024/swagger-ui.html)
+      - "${BACKEND_PORT:-8024}:8080"
+
+  nginx:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "${APP_PORT:-8014}:80"
+
+volumes:
+  mysql-data:

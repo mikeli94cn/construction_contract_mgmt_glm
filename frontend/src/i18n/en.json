@@ -1,0 +1,127 @@
+{
+  "app": {
+    "title": "Construction Contract Management"
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "partners": "Business Partners",
+    "contracts": "Contracts",
+    "users": "Users",
+    "organizations": "Organizations",
+    "approvals": "My Approvals",
+    "reports": "Reports"
+  },
+  "login": {
+    "title": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "failed": "Invalid username or password"
+  },
+  "common": {
+    "logout": "Sign out",
+    "search": "Search",
+    "create": "Create",
+    "cancel": "Cancel",
+    "save": "Save",
+    "confirm": "Confirm",
+    "reload": "Reload",
+    "actions": "Actions",
+    "loading": "Loading…",
+    "notFound": "Not found",
+    "confirmDeactivate": "Deactivate this user? They will no longer be able to sign in."
+  },
+  "users": {
+    "title": "Users",
+    "username": "Username",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "roles": "Roles",
+    "organization": "Organization",
+    "status": "Status",
+    "createdAt": "Created",
+    "newUser": "New user",
+    "editUser": "Edit user",
+    "activate": "Activate",
+    "deactivate": "Deactivate"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive"
+  },
+  "projectStatus": {
+    "ACTIVE": "Active",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
+  "projectRole": {
+    "MANAGER": "Project manager",
+    "ENGINEER": "Engineer",
+    "FINANCE": "Finance",
+    "VIEWER": "Viewer"
+  },
+  "projects": {
+    "title": "Projects",
+    "code": "Project code",
+    "codeRequired": "Project code is required",
+    "codeHint": "Letters, digits, dot, underscore and dash",
+    "name": "Project name",
+    "nameRequired": "Project name is required",
+    "owner": "Owner (client)",
+    "location": "Location",
+    "startDate": "Start date",
+    "plannedEnd": "Planned end",
+    "budget": "Budget",
+    "budgetAmount": "Budget amount",
+    "budgetCurrency": "Currency",
+    "budgetHint": "ISO 4217 code, e.g. CNY",
+    "description": "Description",
+    "status": "Status",
+    "myRole": "My role",
+    "noProjects": "No projects are visible to you yet.",
+    "newProject": "New project",
+    "editProject": "Edit project",
+    "backToList": "Projects",
+    "created": "Project created",
+    "saved": "Project saved",
+    "notFound": "Project not found, or you are not a member of it.",
+    "readOnly": "This project is {status} and can no longer be modified.",
+    "complete": "Mark completed",
+    "reopen": "Reopen project",
+    "completed": "Project marked as completed",
+    "reopened": "Project reopened",
+    "cancel": "Cancel project",
+    "cancelled": "Project cancelled",
+    "confirmCancel": "Cancel this project? A cancelled project cannot be restored.",
+    "members": "Project members",
+    "addMember": "Add member",
+    "memberUser": "User",
+    "memberRole": "Project role",
+    "userStatus": "Account",
+    "joinedAt": "Joined",
+    "searchUser": "Type a name or username",
+    "selectUser": "Select a user",
+    "memberAdded": "Member added",
+    "memberUpdated": "Member role updated",
+    "memberRemoved": "Member removed",
+    "removeMember": "Remove",
+    "confirmRemoveMember": "Remove this member from the project?",
+    "lastManagerHint": "Assign another project manager first"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Invalid username or password",
+    "DUPLICATE": "A record with the same unique value already exists",
+    "VALIDATION_FAILED": "Please review the highlighted fields",
+    "INVALID_STATE": "This operation is not allowed in the current state",
+    "VERSION_CONFLICT": "The record was changed by someone else. Reload and retry.",
+    "FORBIDDEN": "You are not allowed to perform this action",
+    "UNAUTHORIZED": "Please sign in again",
+    "INTERNAL_ERROR": "Unexpected server error. Please try again."
+  },
+  "dashboard": {
+    "welcome": "Welcome to the Construction Contract Management System",
+    "hint": "Projects are available now; partners, contracts, approvals, payments and reports arrive in the upcoming phases."
+  }
+}

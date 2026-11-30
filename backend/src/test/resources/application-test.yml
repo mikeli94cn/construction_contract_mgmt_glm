@@ -1,0 +1,7 @@
+ccm:
+  security:
+    jwt:
+      secret: "test-only-secret-key-with-at-least-32-bytes!!"
+      access-token-ttl-minutes: 30
+      refresh-token-ttl-days: 7
+      issuer: ccm
