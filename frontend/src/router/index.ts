@@ -32,6 +32,17 @@ export const router = createRouter({
           component: () => import('../views/ProjectDetailView.vue')
         },
         {
+          // Partner directory of the caller's organization; writes need manager roles.
+          path: 'partners',
+          name: 'partners',
+          component: () => import('../views/PartnersView.vue')
+        },
+        {
+          path: 'partners/:id',
+          name: 'partner-detail',
+          component: () => import('../views/PartnerDetailView.vue')
+        },
+        {
           path: 'users',
           name: 'users',
           component: () => import('../views/UsersView.vue'),

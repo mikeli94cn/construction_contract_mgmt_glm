@@ -29,7 +29,7 @@ class ProjectTest {
     }
 
     private static void assertCode(Throwable thrown, String code) {
-        assertThat(thrown).isInstanceOfSatisfying(BusinessException.class,
+        assertThat(thrown).isInstanceOfSatisfying(com.ccm.shared.error.ApiException.class,
                 ex -> assertThat(ex.getCode()).isEqualTo(code));
     }
 

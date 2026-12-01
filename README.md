@@ -77,7 +77,10 @@ cd frontend && npm test && npm run build
 - [x] **Phase 2 — Projects**: V2 migration, project CRUD with optimistic locking,
       project members and roles, project-level access service (members only see their own
       projects; managers edit), status lifecycle, cancel guard port, list/detail UI.
-- [ ] Phase 3 — Partners · [ ] Phase 4 — Contracts & documents · [ ] Phase 5 — Approval
+- [x] **Phase 3 — Business partners**: V3 migration, partner & contact CRUD with the
+      single-primary-contact rule, status lifecycle (`ACTIVE ⇄ SUSPENDED → BLACKLISTED`),
+      organization-wide partner directory, list/detail UI with contact management.
+- [ ] Phase 4 — Contracts & documents · [ ] Phase 5 — Approval
       workflow · [ ] Phase 6 — Change orders · [ ] Phase 7 — Payments · [ ] Phase 8 —
       Settlement · [ ] Phase 9 — Audit, reporting & hardening
 
@@ -93,3 +96,7 @@ cd frontend && npm test && npm run build
 Projects are created by `ADMIN` / `CONTRACT_MANAGER`; the creator becomes its first manager.
 A project always keeps at least one manager, and only `ACTIVE` projects can be modified
 (`COMPLETED` can be reopened, `CANCELLED` is final). See `docs/adr/0004` and `0005`.
+
+Partners are an organization-wide directory: everyone in the organization can browse them,
+`ADMIN` / `CONTRACT_MANAGER` manage them, and only `ACTIVE` partners are selectable for new
+contracts (`ACTIVE ⇄ SUSPENDED → BLACKLISTED`, blacklist freezes the record). See `docs/adr/0006`.

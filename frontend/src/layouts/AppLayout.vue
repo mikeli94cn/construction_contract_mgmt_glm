@@ -13,6 +13,7 @@ const auth = useAuthStore()
 const visibleMenu = computed(() => [
   { index: '/', label: t('menu.dashboard') },
   { index: '/projects', label: t('menu.projects') },
+  { index: '/partners', label: t('menu.partners') },
   ...(auth.isAdmin ? [{ index: '/users', label: t('menu.users') }] : [])
 ])
 

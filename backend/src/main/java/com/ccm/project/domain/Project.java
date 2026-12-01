@@ -1,6 +1,7 @@
 package com.ccm.project.domain;
 
 import com.ccm.shared.error.BusinessException;
+import com.ccm.shared.error.NotFoundException;
 import com.ccm.shared.error.ErrorCodes;
 import com.ccm.shared.money.Money;
 import jakarta.persistence.AttributeOverride;
@@ -203,8 +204,8 @@ public class Project {
     }
 
     private ProjectMember requireMember(Long userId) {
-        return findMember(userId).orElseThrow(() -> new BusinessException(ErrorCodes.NOT_FOUND,
-                "User %d is not a member of this project".formatted(userId)));
+        return findMember(userId)
+                .orElseThrow(() -> new NotFoundException("Member", userId));
     }
 
     private void requireAnotherManager(ProjectMember manager) {

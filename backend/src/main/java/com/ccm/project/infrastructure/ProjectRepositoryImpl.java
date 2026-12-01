@@ -5,6 +5,7 @@ import com.ccm.project.domain.ProjectMember;
 import com.ccm.project.domain.ProjectQuery;
 import com.ccm.project.domain.ProjectRepository;
 import com.ccm.project.domain.ProjectRole;
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Subquery;
 import java.util.ArrayList;
@@ -26,15 +27,23 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProjectRepositoryImpl implements ProjectRepository {
 
     private final ProjectJpaRepository jpa;
+    private final EntityManager entityManager;
 
-    public ProjectRepositoryImpl(ProjectJpaRepository jpa) {
+    public ProjectRepositoryImpl(ProjectJpaRepository jpa, EntityManager entityManager) {
         this.jpa = jpa;
+        this.entityManager = entityManager;
     }
 
     @Override
     @Transactional
     public Project save(Project project) {
-        // Flush so that the returned aggregate carries the incremented version and audit fields.
+        if (entityManager.contains(project)) {
+            // Managed aggregate: flush instead of merge, so that new members and the bumped
+            // version land on the SAME instances the caller holds (merge would copy new
+            // collection elements into fresh managed instances).
+            entityManager.flush();
+            return project;
+        }
         return jpa.saveAndFlush(project);
     }
 
